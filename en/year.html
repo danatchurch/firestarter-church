@@ -25,6 +25,7 @@
   var key = m === 'xmas' ? 'xmas-2026' : 'story-2026-11-15', seen = false;
   try { seen = localStorage.getItem('fs-opener-seen') === key; } catch (e) {}
   d.classList.add('js'); d.dataset.op = m; d.dataset.opKey = key;
+  try { if (localStorage.getItem('fs-bands') === 'light') d.classList.add('bands-light'); } catch (e) {}
   if (seen && h.indexOf('#opener') !== 0) d.classList.add('op-collapsed');
 })();
 </script>
@@ -46,24 +47,32 @@
 <a href="give.html">Give</a>
 <span class="langs">
 <a href="../year.html" lang="zh-Hant" hreflang="zh-Hant">中文</a><a href="../en/year.html" lang="en" hreflang="en" aria-current="true">EN</a><a href="../th/year.html" lang="th" hreflang="th">ไทย</a>      </span>
+      <button class="bands" type="button" data-bands aria-pressed="false" title="Use a light background"><span class="sw" aria-hidden="true"></span>Light</button>
     </nav>
-    <a class="opb opb-x" href="index.html#opener" data-opb title="See the Christmas invitation again"><span class="opb-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15.6 10.4C12.2 4.6 5.8 4.2 6.6 7.6c.6 2.4 5 3.2 9 2.8z" fill="#f2b93b"/><path d="M16.4 10.4c3.4-5.8 9.8-6.2 9-2.8-.6 2.4-5 3.2-9 2.8z" fill="#e9a92a"/><path d="M6.9 15.6l18.4-.5-.5 13.4c-5.8.9-11.6.8-17.4.1z" fill="#c2473a"/><path d="M5 10.6c7.4-.9 14.7-.8 22 0l-.3 5.4c-7.2.6-14.3.6-21.4.1z" fill="#d95a4b"/><path d="M14.3 10.3h3.4l-.2 18.9-3 .1z" fill="#f6c548"/><path d="M5.2 13.1l21.7-.3" stroke="#f6c548" stroke-width="2.4" fill="none"/></svg></span><span class="opb-t">Christmas</span></a>
-    <a class="opb opb-s" href="index.html#opener" data-opb title="Last Sunday&#39;s sermon"><span class="opb-ic"><svg aria-hidden="true"><use href="#i-sun"/></svg></span><span class="opb-t">Last Sunday</span></a>
+    <a class="opb opb-x" href="index.html#opener" data-opb aria-label="See the Christmas invitation again" title="See the Christmas invitation again"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15.5 10.2C12.6 4.9 6.4 4.4 7.1 7.7c.5 2.3 4.6 3 8.4 2.5z" fill="#e0483d"/><path d="M16.5 10.2c2.9-5.3 9.1-5.8 8.4-2.5-.5 2.3-4.6 3-8.4 2.5z" fill="#c93a31"/><path d="M6.8 15.4l18.5-.5-.5 13.6c-5.8.9-11.7.8-17.5.1z" fill="#3f9a4e"/><path d="M5 10.5c7.4-.9 14.7-.8 22 0l-.3 5.4c-7.2.6-14.3.6-21.4.1z" fill="#56b562"/><path d="M14.2 10.3h3.6l-.2 19-3.2.1z" fill="#e0483d"/><path d="M5.3 13l21.6-.3" stroke="#e0483d" stroke-width="2.3" fill="none"/><circle cx="16" cy="10.4" r="1.9" fill="#b8322a"/></svg></a>
+    <a class="opb opb-s" href="index.html#opener" data-opb aria-label="Last Sunday&#39;s sermon" title="Last Sunday&#39;s sermon"><svg aria-hidden="true"><use href="#i-sun"/></svg></a>
     <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span><i>Menu</i></button>
   </div>
 </header><main id="site">
-<section class="yhead">
-  <svg class="waterlines" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M39 33.2q42 -7 84 0t84 0t84 0t84 0t84 0t84 0t84 0t84 0M406 64.2q48 -6 96 0t96 0t96 0t96 0t96 0t96 0t96 0t96 0t96 0t96 0M-40 92.0q38 -5 76 0t76 0t76 0t76 0t76 0t76 0t76 0t76 0t76 0t76 0t76 0t76 0t76 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-  <div class="wrap">
-    <p class="small">Our theme for 2027</p>
-    <h1><span class="ph">Be still,</span> <span class="ph">and know that I am God</span></h1>
-    <blockquote class="verse"><p>Be still, and know that I am God. I will be exalted among the nations. I will be exalted in the earth.</p><cite>Psalm 46:10</cite></blockquote>
+<section class="yhe">
+  <picture>
+    <source media="(max-width: 700px)" srcset="../assets/year/e-tall-720.webp 720w, ../assets/year/e-tall-1080.webp 1080w" sizes="100vw">
+    <img class="yh-bg" src="../assets/year/e-wide-1600.webp" srcset="../assets/year/e-wide-1000.webp 1000w, ../assets/year/e-wide-1600.webp 1600w, ../assets/year/e-wide-2400.webp 2400w" sizes="100vw" alt="" width="2400" height="1200" fetchpriority="high">
+  </picture>
+  <div class="yh-text">
+    <p class="yh-small">Our theme for 2027</p>
+    <h1 class="yh-title"><span>Be still,</span><span>and know that I am God</span></h1>
+  </div>
+  <div class="yh-foot">
+    <p class="yh-ref">Psalm 46:10</p>
+    <p class="yh-pill">2027 · Matthew</p>
   </div>
 </section>
 <section class="band" id="direction">
   <div class="wrap">
-    <h2>In 2027, we&#39;re reading Matthew together</h2>
+    <h2><span class="ph">In 2027,</span> <span class="ph">we&#39;re reading Matthew together</span></h2>
     <p class="lead">Our Sunday sermons go through Matthew from chapter 1 to 28, over four seasons. As a church, we&#39;ll also do devotions, read the Bible and memorize verses together. We&#39;re encouraging our children to read a Bible passage every day and learn along with the rest of the church.</p>
+    <blockquote class="e-verse"><p>Be still, and know that I am God. I will be exalted among the nations. I will be exalted in the earth.</p><cite>Psalm 46:10</cite></blockquote>
     <ul class="ways three practice">
 <li class="rv"><svg class="ic big" aria-hidden="true"><use href="#i-lamp"/></svg><h3>Weekly devotions</h3><p>We write three devotional notes each week, using the daily explanation of the Bible passage.</p></li>
 <li class="rv"><svg class="ic big" aria-hidden="true"><use href="#i-book"/></svg><h3>Monthly Bible reading</h3><p>Each month we read through one part of the Bible together. Over the year, we start with Matthew and end with Psalms.</p></li>
@@ -92,11 +101,27 @@
     <p class="yr-text" id="yr-text">&nbsp;</p>
     <div class="track" aria-hidden="true"><span class="fill" id="yr-fill"></span></div>
     <p class="series">Sunday sermons: a series on Matthew</p>
-    <ol class="quarters" id="yr-q">
-<li><b>Season 1</b><span>Jan–Mar</span><em><strong>Jesus is the Lord of life</strong>Matthew 1–7</em><i>Now</i></li>
-<li><b>Season 2</b><span>Apr–Jun</span><em><strong>Jesus at work</strong>Matthew 8–15</em><i>Now</i></li>
-<li><b>Season 3</b><span>Jul–Sep</span><em><strong>Following in the Lord&#39;s footsteps</strong>Matthew 16–21</em><i>Now</i></li>
-<li><b>Season 4</b><span>Oct–Dec</span><em><strong>Warnings and preparation for the end times, and Jesus&#39; great work of redemption</strong>Matthew 22–28</em><i>Now</i></li>
+    <ol class="seasons-e" id="yr-q">
+<li class="se se-spring">
+        <img src="../assets/year/s-spring-900.webp" srcset="../assets/year/s-spring-600.webp 600w, ../assets/year/s-spring-900.webp 900w" sizes="(min-width: 760px) 46vw, 92vw" alt="" width="900" height="675" loading="lazy">
+        <div class="se-t"><span class="se-k">Spring · Jan–Mar</span><b>Jesus is the Lord of life</b><span class="se-c">Matthew 1–7</span></div>
+        <i>Now</i>
+      </li>
+<li class="se se-summer">
+        <img src="../assets/year/s-summer-900.webp" srcset="../assets/year/s-summer-600.webp 600w, ../assets/year/s-summer-900.webp 900w" sizes="(min-width: 760px) 46vw, 92vw" alt="" width="900" height="675" loading="lazy">
+        <div class="se-t"><span class="se-k">Summer · Apr–Jun</span><b>Jesus at work</b><span class="se-c">Matthew 8–15</span></div>
+        <i>Now</i>
+      </li>
+<li class="se se-fall">
+        <img src="../assets/year/s-fall-900.webp" srcset="../assets/year/s-fall-600.webp 600w, ../assets/year/s-fall-900.webp 900w" sizes="(min-width: 760px) 46vw, 92vw" alt="" width="900" height="675" loading="lazy">
+        <div class="se-t"><span class="se-k">Fall · Jul–Sep</span><b>Following in the Lord&#39;s footsteps</b><span class="se-c">Matthew 16–21</span></div>
+        <i>Now</i>
+      </li>
+<li class="se se-winter">
+        <img src="../assets/year/s-winter-900.webp" srcset="../assets/year/s-winter-600.webp 600w, ../assets/year/s-winter-900.webp 900w" sizes="(min-width: 760px) 46vw, 92vw" alt="" width="900" height="675" loading="lazy">
+        <div class="se-t"><span class="se-k">Winter · Oct–Dec</span><b>Warnings and preparation for the end times, and Jesus&#39; great work of redemption</b><span class="se-c">Matthew 22–28</span></div>
+        <i>Now</i>
+      </li>
     </ol>
   </div>
 </section>
@@ -163,6 +188,7 @@
     </div>
   </div>
 </section>
+<div class="e-meadow" aria-hidden="true"><img src="../assets/year/e-meadow-1200.webp" srcset="../assets/year/e-meadow-1200.webp 1200w, ../assets/year/e-meadow-2400.webp 2400w" sizes="100vw" alt="" width="2400" height="270" loading="lazy"></div>
 </main>
 <footer class="ftr">
   <div class="wrap ftr-in">
