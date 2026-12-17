@@ -25,6 +25,7 @@
   var key = m === 'xmas' ? 'xmas-2026' : 'story-2026-11-15', seen = false;
   try { seen = localStorage.getItem('fs-opener-seen') === key; } catch (e) {}
   d.classList.add('js'); d.dataset.op = m; d.dataset.opKey = key;
+  try { if (localStorage.getItem('fs-bands') === 'light') d.classList.add('bands-light'); } catch (e) {}
   if (seen && h.indexOf('#opener') !== 0) d.classList.add('op-collapsed');
 })();
 </script>
@@ -174,9 +175,10 @@
 <a href="give.html">การถวาย</a>
 <span class="langs">
 <a href="../index.html" lang="zh-Hant" hreflang="zh-Hant">中文</a><a href="../en/index.html" lang="en" hreflang="en">EN</a><a href="../th/index.html" lang="th" hreflang="th" aria-current="true">ไทย</a>      </span>
+      <button class="bands" type="button" data-bands aria-pressed="false" title="ใช้พื้นหลังสีสว่าง"><span class="sw" aria-hidden="true"></span>โทนสว่าง</button>
     </nav>
-    <a class="opb opb-x" href="index.html#opener" data-opb title="ดูคำเชิญคริสต์มาสอีกครั้ง"><span class="opb-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15.6 10.4C12.2 4.6 5.8 4.2 6.6 7.6c.6 2.4 5 3.2 9 2.8z" fill="#f2b93b"/><path d="M16.4 10.4c3.4-5.8 9.8-6.2 9-2.8-.6 2.4-5 3.2-9 2.8z" fill="#e9a92a"/><path d="M6.9 15.6l18.4-.5-.5 13.4c-5.8.9-11.6.8-17.4.1z" fill="#c2473a"/><path d="M5 10.6c7.4-.9 14.7-.8 22 0l-.3 5.4c-7.2.6-14.3.6-21.4.1z" fill="#d95a4b"/><path d="M14.3 10.3h3.4l-.2 18.9-3 .1z" fill="#f6c548"/><path d="M5.2 13.1l21.7-.3" stroke="#f6c548" stroke-width="2.4" fill="none"/></svg></span><span class="opb-t">คริสต์มาส</span></a>
-    <a class="opb opb-s" href="index.html#opener" data-opb title="คำเทศนาวันอาทิตย์ที่แล้ว"><span class="opb-ic"><svg aria-hidden="true"><use href="#i-sun"/></svg></span><span class="opb-t">คำเทศนา</span></a>
+    <a class="opb opb-x" href="index.html#opener" data-opb aria-label="ดูคำเชิญคริสต์มาสอีกครั้ง" title="ดูคำเชิญคริสต์มาสอีกครั้ง"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15.5 10.2C12.6 4.9 6.4 4.4 7.1 7.7c.5 2.3 4.6 3 8.4 2.5z" fill="#e0483d"/><path d="M16.5 10.2c2.9-5.3 9.1-5.8 8.4-2.5-.5 2.3-4.6 3-8.4 2.5z" fill="#c93a31"/><path d="M6.8 15.4l18.5-.5-.5 13.6c-5.8.9-11.7.8-17.5.1z" fill="#3f9a4e"/><path d="M5 10.5c7.4-.9 14.7-.8 22 0l-.3 5.4c-7.2.6-14.3.6-21.4.1z" fill="#56b562"/><path d="M14.2 10.3h3.6l-.2 19-3.2.1z" fill="#e0483d"/><path d="M5.3 13l21.6-.3" stroke="#e0483d" stroke-width="2.3" fill="none"/><circle cx="16" cy="10.4" r="1.9" fill="#b8322a"/></svg></a>
+    <a class="opb opb-s" href="index.html#opener" data-opb aria-label="คำเทศนาวันอาทิตย์ที่แล้ว" title="คำเทศนาวันอาทิตย์ที่แล้ว"><svg aria-hidden="true"><use href="#i-sun"/></svg></a>
     <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span><i>เมนู</i></button>
   </div>
 </header><main id="site">
