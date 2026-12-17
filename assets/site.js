@@ -14,6 +14,18 @@
     addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); menu.focus(); } });
   }
 
+  // light / charcoal switch for the Sunday band and footer, remembered on this device
+  for (const b of $$('[data-bands]')) {
+    const root = document.documentElement;
+    const sync = () => b.setAttribute('aria-pressed', String(root.classList.contains('bands-light')));
+    sync();
+    b.addEventListener('click', () => {
+      const on = root.classList.toggle('bands-light');
+      try { localStorage.setItem('fs-bands', on ? 'light' : 'dark'); } catch (e) {}
+      sync();
+    });
+  }
+
   // copy the address
   for (const b of $$('[data-copy]')) {
     const label = b.textContent;

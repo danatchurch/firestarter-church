@@ -69,26 +69,23 @@ main{display:flow-root}
 .orig{color:var(--ink2);font-size:15px;margin:0}
 
 /* the glowing opener button: the opening page shrinks into it once seen; each kind of opening has its own look */
-/* top-bar pill that plays the opening page again: a gift that shakes and glows at Christmas, a sunrise after a sermon.
-   A future event gets its own class with --opb-bg / --opb-ink / --opb-rim / --glow and its own little picture. */
-.opb{position:relative;display:none;align-items:center;gap:6px;height:38px;padding:0 15px 0 7px;margin-left:8px;flex:none;border-radius:999px;text-decoration:none;font-size:14.5px;font-weight:600;line-height:1;white-space:nowrap;background:var(--opb-bg);color:var(--opb-ink);box-shadow:inset 0 0 0 1px var(--opb-rim),0 3px 10px -4px rgba(0,0,0,.35);transition:transform .2s}
+/* top-bar pill that plays the opening page again: a little green present at Christmas, a sunrise after a sermon.
+   The whole pill gives off a faint yellow glow that pulses very slowly. A future event gets its own class
+   with --opb-bg / --opb-rim / --glow and its own little picture. */
+.opb{position:relative;display:none;align-items:center;justify-content:center;width:58px;height:36px;margin-left:8px;flex:none;border-radius:999px;text-decoration:none;background:var(--opb-bg);box-shadow:inset 0 0 0 1px var(--opb-rim),0 0 6px 1px var(--glow);animation:opb-glow 3.2s ease-in-out infinite;transition:transform .2s}
 html[data-op=xmas] .opb-x,html[data-op=story] .opb-s{display:inline-flex}
+@keyframes opb-glow{0%,100%{box-shadow:inset 0 0 0 1px var(--opb-rim),0 0 5px 1px var(--glow)}50%{box-shadow:inset 0 0 0 1px var(--opb-rim),0 0 11px 3px var(--glow)}}
 .opb:hover{transform:translateY(-1px)}
 .opb:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.opb-ic{position:relative;display:grid;place-items:center;width:26px;height:26px;flex:none}
-.opb-ic::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent);animation:opb-glow 2.6s ease-in-out infinite}
-.opb-ic svg{position:relative;display:block;width:25px;height:25px}
-@keyframes opb-glow{0%,100%{opacity:.35;scale:.8}50%{opacity:.95;scale:1.08}}
-.opb-x{--opb-bg:linear-gradient(#22377a,#121c45);--opb-ink:#fff6e4;--opb-rim:rgba(255,210,122,.4);--glow:rgba(255,214,102,.8)}
-.opb-x svg{transform-origin:50% 92%;animation:opb-shake 3.6s ease-in-out infinite}
-@keyframes opb-shake{0%,62%,100%{rotate:0deg}66%{rotate:-14deg}70%{rotate:12deg}74%{rotate:-9deg}78%{rotate:6deg}82%{rotate:-3deg}86%{rotate:0deg}}
-.opb-s{--opb-bg:linear-gradient(#fff6d6,#f5cf72);--opb-ink:#6b2f0e;--opb-rim:rgba(150,80,20,.28);--glow:rgba(255,196,70,.75)}
+.opb svg{display:block;width:24px;height:24px}
+.opb-x{--opb-bg:linear-gradient(#22377a,#121c45);--opb-rim:rgba(255,214,120,.45);--glow:rgba(255,206,84,.55)}
+.opb-x svg{transform-origin:50% 92%;animation:opb-shake 6s ease-in-out infinite}
+@keyframes opb-shake{0%,80%,100%{rotate:0deg}83%{rotate:-10deg}86%{rotate:8deg}89%{rotate:-5deg}92%{rotate:2deg}95%{rotate:0deg}}
+.opb-s{--opb-bg:linear-gradient(#fff6d6,#f5cf72);--opb-rim:rgba(150,80,20,.28);--glow:rgba(255,196,70,.55)}
 .opb-s svg{color:#b5530f}
-.opb.pop{animation:opb-pop .7s cubic-bezier(.2,1.6,.4,1)}
+.opb.pop{animation:opb-pop .7s cubic-bezier(.2,1.6,.4,1),opb-glow 3.2s ease-in-out .7s infinite}
 @keyframes opb-pop{0%{transform:scale(.2);opacity:0}100%{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.opb-ic::before,.opb-x svg{animation:none}}
-/* Thai's long church name leaves no room for the word on small phones: the pill keeps just the gift */
-@media (max-width:440px){.lang-th .opb{padding:0 7px;gap:0}.lang-th .opb-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){.opb,.opb-x svg{animation:none}}
 @media (max-width:400px){.hdr-in{gap:10px}.lang-th .brand b{font-size:16px}}
 /* header */
 .hdr{position:fixed;inset:0 0 auto;height:var(--hdr);z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line);transition:transform .4s ease,opacity .4s,visibility .4s}
@@ -401,3 +398,81 @@ a:hover .more .ic{transform:translateX(4px)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rv{opacity:1;transform:none}
 }
+
+/* "Light" switch: visitors who prefer it can swap the charcoal Sunday band and footer for warm cream */
+.bands{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:none;font:inherit;font-size:13.5px;line-height:1.2;color:var(--ink2);cursor:pointer}
+.bands:hover{color:var(--ink)}
+.bands .sw{width:13px;height:13px;border-radius:50%;background:linear-gradient(90deg,#1b1a18 50%,#f5ead6 50%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.bands[aria-pressed=true]{color:var(--ink);border-color:var(--ink2)}
+.bands[aria-pressed=true] .sw{background:linear-gradient(90deg,#f5ead6 50%,#1b1a18 50%)}
+@media (max-width:1080px){.bands{align-self:flex-start;margin:14px 0 0;padding:8px 16px;font-size:15px}}
+html.bands-light{--deep:#f5ead6}
+html.bands-light .band.dark{color:#2b2620}
+html.bands-light .band.dark :is(h2,h3){color:#1c1a17}
+html.bands-light .band.dark .note,html.bands-light .rows span,html.bands-light .ride{color:#6b6258}
+html.bands-light .dark .btn.line{color:#1c1a17}
+html.bands-light .sunday .arrive{color:#b8321f}
+html.bands-light .rows li{border-bottom-color:rgba(0,0,0,.1)}
+html.bands-light .map{background:#ece0c7 radial-gradient(rgba(60,40,20,.12) 1px,transparent 1.5px) 0 0/22px 22px;border-color:rgba(60,40,20,.14)}
+html.bands-light .map button{border-color:#2b2620;color:#2b2620}
+html.bands-light .map-off{color:#4d463e}
+html.bands-light .map-off a{color:#b8321f}
+html.bands-light .ftr{color:#4d463e;border-top-color:rgba(0,0,0,.08)}
+html.bands-light .ftr a,html.bands-light .ftr-brand b{color:#1c1a17}
+html.bands-light .ftr-brand span,html.bands-light .ftr-base{color:#7a7065}
+html.bands-light .ftr-base{border-top-color:rgba(0,0,0,.12)}
+
+/* ---------- 2027 page in style E (seaside meadow); the four seasons in C, B, F and A ---------- */
+.page-year{--e-sky:#3b86d4;--e-sea:#2a62ad;--e-deep:#1d4f92;--e-paper:#f1f7fc;--e-line:#d3e4f2;--e-yellow:#f6c548}
+.yhe{position:relative;height:clamp(560px,50vw,900px);overflow:hidden;color:#fffdf6;text-align:center}
+.yhe picture,.yh-bg{position:absolute;inset:0;width:100%;height:100%}
+.yh-bg{object-fit:cover;object-position:50% 100%}
+.yh-text{position:absolute;left:16px;right:16px;top:19%}
+.yh-small,.yh-title,.yh-ref,.yh-pill{font-family:var(--hand)}
+.yh-small{margin:0 0 4px;font-size:clamp(17px,1.9vw,26px);letter-spacing:.14em;text-shadow:0 2px 6px rgba(16,50,120,.35),0 0 18px rgba(16,50,120,.3)}
+.yh-title{margin:0;font-weight:400;font-size:clamp(44px,6.4vw,104px);line-height:1.12;letter-spacing:.04em;text-shadow:0 2px 6px rgba(16,50,120,.35),0 0 22px rgba(16,50,120,.3)}
+.lang-en .yh-title,.lang-th .yh-title{letter-spacing:0;font-weight:500;font-size:clamp(34px,5vw,80px)}
+.lang-en .yh-small,.lang-th .yh-small{letter-spacing:.04em}
+.yh-title span{display:block}
+.yh-title span+span{font-size:.62em;margin-top:.16em}
+.ydot{display:inline-block;width:.17em;height:.17em;border-radius:50%;background:var(--e-yellow);vertical-align:middle;margin:0 .2em .12em}
+.yh-foot{position:absolute;left:0;right:0;bottom:6%}
+.yh-ref{margin:0 0 8px;font-size:clamp(17px,1.8vw,25px);text-shadow:0 1px 3px rgba(25,60,18,.6),0 0 10px rgba(25,60,18,.5),0 0 22px rgba(25,60,18,.35)}
+.yh-pill{display:inline-block;margin:0;padding:3px 18px;border-radius:999px;background:#fffdf6;color:var(--e-sea);font-size:clamp(15px,1.5vw,20px);box-shadow:0 6px 14px -8px rgba(25,60,18,.6)}
+@media (max-width:700px){.yhe{height:min(150vw,760px)}.yh-text{top:26%}}
+.page-year main>.band{background:#fff}
+.page-year main>.band.soft{background:var(--e-paper)}
+.page-year main h2,.page-year .sub-h{font-family:var(--hand);font-weight:500;color:var(--e-deep)}
+.page-year.lang-zh main h2,.page-year.lang-zh .sub-h{font-weight:400}
+.page-year main h2{font-size:clamp(30px,4vw,46px)}
+.e-verse{margin:26px 0 0;max-width:760px;padding:22px 26px;border-radius:22px 28px 22px 26px;background:linear-gradient(135deg,#4f97de,#3b86d4 55%,#2f74c4);color:#fffdf6;font-family:var(--hand);font-size:clamp(18px,1.9vw,22px);line-height:1.7;box-shadow:0 16px 30px -20px rgba(29,79,146,.7)}
+.e-verse p{margin:0}
+.e-verse cite{display:block;margin-top:6px;font-style:normal;color:#dcecfb;font-size:.85em}
+.page-year .ways li{border-color:var(--e-line);box-shadow:0 12px 26px -22px rgba(29,79,146,.6)}
+.page-year .ways .ic{color:var(--e-sea)}
+.page-year .plan li{border-color:var(--e-line)}
+.page-year .plan b,.page-year .series,.page-year .cal-d{color:var(--e-sea)}
+.page-year .plan li.now{border-color:var(--e-sky)}
+.page-year .track{background:var(--e-line)}
+.page-year .track .fill{background:var(--e-sky)}
+.page-year .cal li i{background:var(--e-sea)}
+.page-year .cal li.next{background:color-mix(in srgb,var(--e-sky) 9%,transparent)}
+.page-year .seasons li{border-color:var(--e-line)}
+.seasons-e{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.se{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;box-shadow:0 18px 36px -26px rgba(20,40,80,.7)}
+.se img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.se-t{position:absolute;left:0;top:0;max-width:78%;padding:clamp(16px,2.4vw,28px);display:grid;gap:3px;font-family:var(--hand);text-align:left}
+.se-k{font-size:clamp(14px,1.4vw,17px);opacity:.92}
+.se-t b{font-weight:500;font-size:clamp(23px,2.6vw,34px);line-height:1.25;text-wrap:balance;word-break:keep-all}
+.lang-zh .se-t b{font-weight:400}
+.se-c{font-size:clamp(14px,1.4vw,17px)}
+.se-spring .se-t{color:#2f4f2a}
+.se-summer .se-t,.se-winter .se-t{color:#fffdf6;text-shadow:0 1px 4px rgba(10,40,90,.5),0 0 14px rgba(10,40,90,.3)}
+.se-fall .se-t{color:#3d3566}
+.se i{display:none;position:absolute;top:14px;right:14px;font-style:normal;font-family:var(--hand);font-weight:500;font-size:15px;color:#2b2620;background:var(--e-yellow);padding:2px 13px;border-radius:999px;rotate:3deg}
+.se.now{outline:3px solid var(--e-yellow);outline-offset:3px}
+.se.now i{display:block}
+@media (max-width:760px){.seasons-e{grid-template-columns:1fr}}
+.e-meadow{position:relative;height:clamp(80px,11vw,190px);margin-top:-30px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 40%);mask-image:linear-gradient(transparent,#000 40%)}
+.e-meadow img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+
