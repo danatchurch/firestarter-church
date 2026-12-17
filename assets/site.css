@@ -69,23 +69,29 @@ main{display:flow-root}
 .orig{color:var(--ink2);font-size:15px;margin:0}
 
 /* the glowing opener button: the opening page shrinks into it once seen; each kind of opening has its own look */
-/* top-bar pill that plays the opening page again: a little green present at Christmas, a sunrise after a sermon.
-   The whole pill gives off a faint yellow glow that pulses very slowly. A future event gets its own class
-   with --opb-bg / --opb-rim / --glow and its own little picture. */
-.opb{position:relative;display:none;align-items:center;justify-content:center;width:58px;height:36px;margin-left:8px;flex:none;border-radius:999px;text-decoration:none;background:var(--opb-bg);box-shadow:inset 0 0 0 1px var(--opb-rim),0 0 6px 1px var(--glow);animation:opb-glow 3.2s ease-in-out infinite;transition:transform .2s}
+/* top-bar button that plays the opening page again. At Christmas the button IS a present seen from above:
+   a green box, red ribbons crossing, a bow in the middle, and a faint yellow glow that pulses slowly.
+   After Christmas it is a little sunrise. A future event gets its own class and look. */
+.opb{position:relative;display:none;align-items:center;justify-content:center;flex:none;margin-left:8px;text-decoration:none;transition:transform .2s}
 html[data-op=xmas] .opb-x,html[data-op=story] .opb-s{display:inline-flex}
-@keyframes opb-glow{0%,100%{box-shadow:inset 0 0 0 1px var(--opb-rim),0 0 5px 1px var(--glow)}50%{box-shadow:inset 0 0 0 1px var(--opb-rim),0 0 11px 3px var(--glow)}}
-.opb:hover{transform:translateY(-1px)}
-.opb:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.opb svg{display:block;width:24px;height:24px}
-.opb-x{--opb-bg:linear-gradient(#22377a,#121c45);--opb-rim:rgba(255,214,120,.45);--glow:rgba(255,206,84,.55)}
-.opb-x svg{transform-origin:50% 92%;animation:opb-shake 6s ease-in-out infinite}
-@keyframes opb-shake{0%,80%,100%{rotate:0deg}83%{rotate:-10deg}86%{rotate:8deg}89%{rotate:-5deg}92%{rotate:2deg}95%{rotate:0deg}}
-.opb-s{--opb-bg:linear-gradient(#fff6d6,#f5cf72);--opb-rim:rgba(150,80,20,.28);--glow:rgba(255,196,70,.55)}
-.opb-s svg{color:#b5530f}
-.opb.pop{animation:opb-pop .7s cubic-bezier(.2,1.6,.4,1),opb-glow 3.2s ease-in-out .7s infinite}
+.opb:hover{transform:translateY(-1px) rotate(-2deg)}
+.opb:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.opb-x{width:64px;height:38px;border-radius:9px;
+  background:
+    linear-gradient(90deg,transparent calc(50% - 4px),#d83b31 calc(50% - 4px),#e14a3f 50%,#d83b31 calc(50% + 4px),transparent calc(50% + 4px)),
+    linear-gradient(0deg,transparent calc(50% - 3.5px),#d83b31 calc(50% - 3.5px),#e14a3f 50%,#d83b31 calc(50% + 3.5px),transparent calc(50% + 3.5px)),
+    radial-gradient(120% 140% at 30% 20%,#5cc06a,#3a9a4b 55%,#2c7d3b);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.28),inset 0 -3px 0 rgba(0,0,0,.18),0 2px 5px rgba(0,0,0,.25),0 0 6px 2px rgba(255,206,84,.45);
+  animation:opb-glow 3.4s ease-in-out infinite,opb-jiggle 7s ease-in-out infinite}
+.opb-x .bow{position:absolute;left:50%;top:50%;width:34px;height:22px;margin:-12px 0 0 -17px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+@keyframes opb-glow{0%,100%{box-shadow:inset 0 2px 0 rgba(255,255,255,.28),inset 0 -3px 0 rgba(0,0,0,.18),0 2px 5px rgba(0,0,0,.25),0 0 5px 1px rgba(255,206,84,.4)}50%{box-shadow:inset 0 2px 0 rgba(255,255,255,.28),inset 0 -3px 0 rgba(0,0,0,.18),0 2px 5px rgba(0,0,0,.25),0 0 12px 4px rgba(255,206,84,.62)}}
+@keyframes opb-jiggle{0%,86%,100%{rotate:0deg}88%{rotate:-4deg}90%{rotate:3.5deg}92%{rotate:-2deg}94%{rotate:1deg}96%{rotate:0deg}}
+.opb-s{width:58px;height:36px;border-radius:999px;background:linear-gradient(#fff6d6,#f5cf72);box-shadow:inset 0 0 0 1px rgba(150,80,20,.28),0 0 6px 2px rgba(255,196,70,.45)}
+.opb-s svg{display:block;width:24px;height:24px;color:#b5530f}
+.opb.pop{animation:opb-pop .7s cubic-bezier(.2,1.6,.4,1)}
+.opb-x.pop{animation:opb-pop .7s cubic-bezier(.2,1.6,.4,1),opb-glow 3.4s ease-in-out .7s infinite,opb-jiggle 7s ease-in-out .7s infinite}
 @keyframes opb-pop{0%{transform:scale(.2);opacity:0}100%{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.opb,.opb-x svg{animation:none}}
+@media (prefers-reduced-motion:reduce){.opb-x,.opb-x.pop{animation:none}}
 @media (max-width:400px){.hdr-in{gap:10px}.lang-th .brand b{font-size:16px}}
 /* header */
 .hdr{position:fixed;inset:0 0 auto;height:var(--hdr);z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line);transition:transform .4s ease,opacity .4s,visibility .4s}
@@ -399,13 +405,18 @@ a:hover .more .ic{transform:translateX(4px)}
   .js .rv{opacity:1;transform:none}
 }
 
-/* "Light" switch: visitors who prefer it can swap the charcoal Sunday band and footer for warm cream */
-.bands{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:none;font:inherit;font-size:13.5px;line-height:1.2;color:var(--ink2);cursor:pointer}
-.bands:hover{color:var(--ink)}
-.bands .sw{width:13px;height:13px;border-radius:50%;background:linear-gradient(90deg,#1b1a18 50%,#f5ead6 50%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
-.bands[aria-pressed=true]{color:var(--ink);border-color:var(--ink2)}
-.bands[aria-pressed=true] .sw{background:linear-gradient(90deg,#f5ead6 50%,#1b1a18 50%)}
-@media (max-width:1080px){.bands{align-self:flex-start;margin:14px 0 0;padding:8px 16px;font-size:15px}}
+/* "Light" switch, sitting on the sections it recolours (Sunday band, footer): charcoal <-> warm cream */
+.band.dark,.ftr{transition:background-color .45s ease,color .45s ease}
+.bands-row{display:flex;justify-content:flex-end;margin-top:calc(-1 * clamp(28px,4vw,52px));margin-bottom:clamp(14px,2vw,24px)}
+.bands{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.06);font:inherit;font-size:14px;line-height:1.2;color:#ece7e0;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.bands:hover{background:rgba(255,255,255,.14)}
+.bands .sw{position:relative;width:34px;height:20px;border-radius:999px;background:#4a4640;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);transition:background-color .25s}
+.bands .sw i{position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#f5ead6;transition:transform .25s}
+.bands[aria-pressed=true]{color:#2b2620;border-color:rgba(0,0,0,.22);background:rgba(0,0,0,.04)}
+.bands[aria-pressed=true] .sw{background:#c9b48c}
+.bands[aria-pressed=true] .sw i{transform:translateX(14px);background:#fff}
+.bands:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ftr-base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 html.bands-light{--deep:#f5ead6}
 html.bands-light .band.dark{color:#2b2620}
 html.bands-light .band.dark :is(h2,h3){color:#1c1a17}
