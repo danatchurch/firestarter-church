@@ -91,6 +91,25 @@
     : null;
   for (const el of $$('.rv, .s-beat')) io && !reduce ? io.observe(el) : el.classList.add('in');
 
+  // key phrases in a page's opening statement: a highlighter runs over each one as it comes into view
+  const marks = $$('.statement mark.hl');
+  if (marks.length) {
+    if (reduce || !('IntersectionObserver' in window)) marks.forEach(mk => mk.classList.add('on'));
+    else {
+      const mio = new IntersectionObserver(list => {
+        let k = 0;
+        for (const e of list) if (e.isIntersecting) {
+          const mk = e.target, len = mk.textContent.length;
+          mk.style.setProperty('--dl', (0.4 + k++ * 0.4).toFixed(2) + 's');
+          mk.style.setProperty('--hl-t', Math.min(1.4, 0.45 + len * (T.code === 'zh' ? 0.07 : 0.025)).toFixed(2) + 's');
+          mk.classList.add('on');
+          mio.unobserve(mk);
+        }
+      }, { rootMargin: '0px 0px -10% 0px' });
+      marks.forEach(mk => mio.observe(mk));
+    }
+  }
+
   // ---------- home: the opening page ----------
   const op = $('#opener');
   const root = document.documentElement;
