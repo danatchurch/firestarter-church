@@ -488,8 +488,9 @@ html.bands-light .ftr-base{border-top-color:rgba(0,0,0,.12)}
 .e-meadow img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
 
 
-/* 淺色: one site-wide light theme. Warm paper everywhere; the charcoal and blue bands turn light; dark-mode devices follow */
-html.bands-light{color-scheme:light;--bg:#fbf6ee;--soft:#f4ecdf;--line:#e7dccb;--deep:#efe2ca;--blue:#e4edf6}
+/* 淺色: one site-wide light theme. Warm paper everywhere; the charcoal and blue bands turn light.
+   Every colour is set outright here, so a phone or computer in dark mode cannot leave pale text on the paper. */
+html.bands-light{color-scheme:light;--bg:#fbf6ee;--ink:#1c1a17;--ink2:#5d574f;--line:#e7dccb;--soft:#f4ecdf;--red-ink:#c42a1d;--deep:#efe2ca;--blue:#e4edf6;--blue-line:#173a5e}
 body,.band,.ftr,.duo a{transition:background-color .45s ease,color .45s ease}
 .hdr{transition:transform .4s ease,opacity .4s,visibility .4s,background-color .45s ease}
 html.bands-light .band.blue{color:#173a5e}
