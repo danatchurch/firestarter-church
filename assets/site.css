@@ -72,7 +72,7 @@ main{display:flow-root}
 /* top-bar button that plays the opening page again. At Christmas the button IS a present seen from above:
    a green box, red ribbons crossing, a bow in the middle, and a faint yellow glow that pulses slowly.
    After Christmas it is a little sunrise. A future event gets its own class and look. */
-.opb{position:relative;display:none;align-items:center;justify-content:center;flex:none;margin-left:8px;text-decoration:none;transition:transform .2s}
+.opb{position:relative;display:none;align-items:center;justify-content:center;flex:none;margin:0 6px 0 8px;text-decoration:none;transition:transform .2s}
 html[data-op=xmas] .opb-x,html[data-op=story] .opb-s{display:inline-flex}
 .opb:hover{transform:translateY(-1px) rotate(-2deg)}
 .opb:focus-visible{outline:3px solid var(--red);outline-offset:3px}
