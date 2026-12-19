@@ -487,3 +487,41 @@ html.bands-light .ftr-base{border-top-color:rgba(0,0,0,.12)}
 .e-meadow{position:relative;height:clamp(80px,11vw,190px);margin-top:-30px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 40%);mask-image:linear-gradient(transparent,#000 40%)}
 .e-meadow img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
 
+
+/* 淺色: one site-wide light theme. Warm paper everywhere; the charcoal and blue bands turn light; dark-mode devices follow */
+html.bands-light{color-scheme:light;--bg:#fbf6ee;--soft:#f4ecdf;--line:#e7dccb;--deep:#efe2ca;--blue:#e4edf6}
+body,.band,.ftr,.duo a{transition:background-color .45s ease,color .45s ease}
+.hdr{transition:transform .4s ease,opacity .4s,visibility .4s,background-color .45s ease}
+html.bands-light .band.blue{color:#173a5e}
+html.bands-light .waterlines{color:rgba(23,58,94,.16)}
+html.bands-light .yearteaser .small{color:#3c6b97}
+html.bands-light .yearteaser h2{color:#173a5e}
+html.bands-light .yearteaser blockquote p{color:#2e4f70}
+html.bands-light .yearteaser cite{color:#4f7ea9}
+html.bands-light .band.blue .btn.white{background:#173a5e;color:#fff;border-color:#173a5e}
+html.bands-light .band.blue .btn.white:hover{background:#0f2b47;border-color:#0f2b47}
+html.bands-light .yhead{color:#173a5e}
+html.bands-light .yhead .small{color:#3c6b97}
+html.bands-light .yhead h1{color:#173a5e}
+html.bands-light .yhead .verse p{color:#2e4f70}
+html.bands-light .yhead .verse cite{color:#4f7ea9}
+
+/* the switch in the header (the footer keeps the dark-band style above) */
+.nav .bands{margin-left:10px;padding:5px 11px 5px 6px;font-size:13.5px;color:var(--ink2);border-color:var(--line);background:transparent}
+.nav .bands:hover{background:var(--soft);color:var(--ink)}
+.nav .bands .sw{width:30px;height:18px;background:#d9d2c6;box-shadow:none}
+.nav .bands .sw i{width:12px;height:12px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.nav .bands[aria-pressed=true]{color:var(--ink);border-color:var(--line);background:transparent}
+.nav .bands[aria-pressed=true] .sw{background:#c9a86a}
+.nav .bands[aria-pressed=true] .sw i{transform:translateX(12px)}
+@media (max-width:1080px){.nav .bands{align-self:flex-start;margin:16px 0 0;padding:8px 16px 8px 8px;font-size:15px}}
+
+/* home: the next activity */
+.next-up{list-style:none;margin:0;padding:0}
+.next-up li[hidden]{display:none}
+.next-up .event{max-width:640px}
+.event-art.date{background:var(--soft);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.event-art.date small{font-size:14px;font-weight:600;color:var(--red-ink);letter-spacing:.04em;line-height:1.2}
+.event-art.date b{font-family:var(--serif);font-size:38px;font-weight:700;line-height:1;color:var(--ink)}
+.event-text .cd{font-family:var(--hand);font-weight:500;font-size:19px;color:var(--red-ink);margin-top:2px}
+.event-text .cd:empty{display:none}

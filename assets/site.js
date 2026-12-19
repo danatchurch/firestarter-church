@@ -14,16 +14,32 @@
     addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); menu.focus(); } });
   }
 
-  // light / charcoal switch for the Sunday band and footer, remembered on this device
-  for (const b of $$('[data-bands]')) {
-    const root = document.documentElement;
-    const sync = () => b.setAttribute('aria-pressed', String(root.classList.contains('bands-light')));
+  // 淺色: one site-wide light theme (header and footer switches), remembered on this device
+  {
+    const root = document.documentElement, sws = $$('[data-bands]');
+    const sync = () => { const on = root.classList.contains('bands-light'); for (const b of sws) b.setAttribute('aria-pressed', String(on)); };
     sync();
-    b.addEventListener('click', () => {
+    for (const b of sws) b.addEventListener('click', () => {
       const on = root.classList.toggle('bands-light');
       try { localStorage.setItem('fs-bands', on ? 'light' : 'dark'); } catch (e) {}
       sync();
     });
+  }
+
+  // ---------- home: the next activity on the calendar, with a countdown (Bangkok time) ----------
+  const nu = $('#next-up');
+  if (nu && T.next) {
+    const today = new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10);
+    const items = $$('li', nu), pick = items.find(li => li.dataset.end >= today);
+    for (const li of items) li.hidden = li !== pick;
+    if (!pick) nu.closest('section').hidden = true;
+    else {
+      const cd = $('.cd', pick), s = pick.dataset.start;
+      if (s > today) {
+        const d = Math.round((Date.parse(s) - Date.parse(today)) / 864e5);
+        cd.textContent = T.next.in.replace('{d}', d).replace('{ds}', d === 1 ? '' : 's');
+      } else cd.textContent = pick.dataset.end === s ? T.next.today : T.next.on;
+    }
   }
 
   // copy the address
@@ -100,7 +116,7 @@
     onScroll();
 
     // the glowing button plays the opening page again from the top
-    for (const b of $$('[data-opb]')) b.addEventListener('click', e => {
+    for (const b of $$('[data-opb],[data-replay]')) b.addEventListener('click', e => {
       e.preventDefault();
       root.classList.remove('op-collapsed');
       remembered = true;
