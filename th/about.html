@@ -22,7 +22,7 @@
 (function () {
   var d = document.documentElement, h = location.hash;
   var m = h === '#opener-story' ? 'story' : h === '#opener-xmas' ? 'xmas' : (Date.now() < Date.UTC(2026, 11, 25, 17) ? 'xmas' : 'story');
-  var key = m === 'xmas' ? 'xmas-2026' : 'story-2026-11-15', seen = false;
+  var key = m === 'xmas' ? 'xmas-2026' : 'story-2026-12-27', seen = false;
   try { seen = localStorage.getItem('fs-opener-seen') === key; } catch (e) {}
   d.classList.add('js'); d.dataset.op = m; d.dataset.opKey = key;
   try { if (localStorage.getItem('fs-bands') === 'light') d.classList.add('bands-light'); } catch (e) {}
