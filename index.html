@@ -22,7 +22,7 @@
 (function () {
   var d = document.documentElement, h = location.hash;
   var m = h === '#opener-story' ? 'story' : h === '#opener-xmas' ? 'xmas' : (Date.now() < Date.UTC(2026, 11, 25, 17) ? 'xmas' : 'story');
-  var key = m === 'xmas' ? 'xmas-2026' : 'story-2026-11-15', seen = false;
+  var key = m === 'xmas' ? 'xmas-2026' : 'story-2026-12-27', seen = false;
   try { seen = localStorage.getItem('fs-opener-seen') === key; } catch (e) {}
   d.classList.add('js'); d.dataset.op = m; d.dataset.opKey = key;
   try { if (localStorage.getItem('fs-bands') === 'light') d.classList.add('bands-light'); } catch (e) {}
@@ -129,26 +129,26 @@
   </div>
   <div class="op op-story" id="op-story" hidden>
     <section class="s-q">
-      <p class="s-sample">示範：每週換成上一篇主日信息</p>
-      <h2 class="s-float" data-float><span class="ph">你覺得，</span><span class="ph">什麼樣的人才算有福？</span></h2>
+      <p class="s-sample">最新主日信息</p>
+      <h2 class="s-float" data-float><span class="ph">你覺得，</span><span class="ph">宣教是誰的事？</span></h2>
       <span class="s-cue" aria-hidden="true">↓</span>
     </section>
     <section class="s-beat">
       <figure class="s-photo"><img src="assets/img/web/welcome-hug-1400.webp" srcset="assets/img/web/welcome-hug-700.webp 700w, assets/img/web/welcome-hug-1400.webp 1400w" sizes="(min-width: 900px) 45vw, 90vw" alt="" width="1400" height="1050" decoding="async" loading="lazy"></figure>
-      <p class="s-text">有人說，有錢、健康、家人平安，就是有福。</p>
+      <p class="s-text">有人說，那是宣教士的事，跟我沒有關係。</p>
     </section>
     <section class="s-beat flip">
       <figure class="s-photo"><img src="assets/img/web/sunday-worship-1400.webp" srcset="assets/img/web/sunday-worship-700.webp 700w, assets/img/web/sunday-worship-1400.webp 1400w" sizes="(min-width: 900px) 45vw, 90vw" alt="" width="1400" height="1050" decoding="async" loading="lazy"></figure>
-      <p class="s-text">11 月 15 日的主日，唐蘋萱牧師用這個題目分享：以耶和華為神的人有福了！</p>
+      <p class="s-text">12 月 27 日的主日，周佩慧姊妹用這個題目分享：阿爸父的宣教心</p>
     </section>
     <section class="s-beat">
       <figure class="s-photo"><img src="assets/img/web/hands-raised-1400.webp" srcset="assets/img/web/hands-raised-700.webp 700w, assets/img/web/hands-raised-1400.webp 1400w" sizes="(min-width: 900px) 45vw, 90vw" alt="" width="1400" height="1050" decoding="async" loading="lazy"></figure>
-      <p class="s-text">以耶和華為神的，那國是有福的！祂所揀選為自己產業的，那民是有福的！<cite>詩篇 33:12</cite></p>
+      <p class="s-text">所以，你們要去，使萬民作我的門徒<cite>馬太福音 28:19</cite></p>
     </section>
     <section class="s-end">
-      <figure class="s-thumb"><img src="assets/img/web/s4-1115-960.webp" srcset="assets/img/web/s4-1115-480.webp 480w, assets/img/web/s4-1115-960.webp 960w" sizes="(min-width: 900px) 33vw, 100vw" alt="以耶和華為神的人有福了！" width="960" height="540" loading="lazy" decoding="async"></figure>
-      <p class="s-meta">2026.11.15 · 唐蘋萱 牧師</p>
-      <h3 class="s-title">以耶和華為神的人有福了！</h3><a class="btn" href="https://www.youtube.com/watch?v=f_Ep6MrTouU"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>在 YouTube 看完整信息</a>      <p class="s-more">往下滑，看看火種教會 ↓</p>
+      <figure class="s-thumb"><img src="https://i.ytimg.com/vi/6am2G3cRMbU/maxresdefault.jpg" srcset="https://i.ytimg.com/vi/6am2G3cRMbU/mqdefault.jpg 320w, https://i.ytimg.com/vi/6am2G3cRMbU/maxresdefault.jpg 1280w" sizes="(min-width: 900px) 33vw, 100vw" alt="阿爸父的宣教心" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='https://i.ytimg.com/vi/6am2G3cRMbU/hqdefault.jpg'"></figure>
+      <p class="s-meta">2026.12.27 · 周佩慧 姐妹</p>
+      <h3 class="s-title">阿爸父的宣教心</h3><a class="btn" href="https://www.youtube.com/watch?v=6am2G3cRMbU"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>在 YouTube 看完整信息</a>      <p class="s-more">往下滑，看看火種教會 ↓</p>
     </section>
   </div>
   <svg class="op-edge" viewBox="0 0 1440 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V13.5L1416 16.5L1390 10.3L1358 26.4L1317 23.5L1290 19.2L1261 12.3L1236 13.1L1192 24.7L1151 24.2L1124 14.9L1087 22.9L1045 25.7L1021 20.5L982 18.6L956 18.0L932 26.8L889 19.4L860 26.3L824 25.8L782 18.7L750 20.4L718 12.1L688 24.4L665 9.9L628 14.3L593 18.0L563 27.9L537 16.8L510 21.0L481 15.8L441 15.1L406 26.2L381 10.2L354 23.5L317 13.5L287 12.4L254 9.8L215 26.0L170 23.0L125 9.3L96 27.4L56 16.8L11 20.8L0 14.6Z" fill="currentColor"/></svg>
@@ -234,11 +234,11 @@
   </section>
   <section class="band soft" id="latest">
     <div class="wrap latest">
-      <a class="latest-img" href="https://www.youtube.com/watch?v=0ZMJKuhb5fw" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/0ZMJKuhb5fw/maxresdefault.jpg" srcset="https://i.ytimg.com/vi/0ZMJKuhb5fw/mqdefault.jpg 320w, https://i.ytimg.com/vi/0ZMJKuhb5fw/maxresdefault.jpg 1280w" sizes="(min-width: 900px) 33vw, 100vw" alt="傳福音報喜信的來與去" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='https://i.ytimg.com/vi/0ZMJKuhb5fw/hqdefault.jpg'"></a>
+      <a class="latest-img" href="https://www.youtube.com/watch?v=6am2G3cRMbU" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/6am2G3cRMbU/maxresdefault.jpg" srcset="https://i.ytimg.com/vi/6am2G3cRMbU/mqdefault.jpg 320w, https://i.ytimg.com/vi/6am2G3cRMbU/maxresdefault.jpg 1280w" sizes="(min-width: 900px) 33vw, 100vw" alt="阿爸父的宣教心" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='https://i.ytimg.com/vi/6am2G3cRMbU/hqdefault.jpg'"></a>
       <div>
         <h2>最新主日信息</h2>
-        <p class="meta">2026.12.13 · 周佩慧 姐妹</p>
-        <p class="latest-title">傳福音報喜信的來與去</p>        <p class="btns"><a class="btn" href="https://www.youtube.com/watch?v=0ZMJKuhb5fw" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>在 YouTube 看</a> <a class="btn line" href="sermons.html">所有講道</a></p>
+        <p class="meta">2026.12.27 · 周佩慧 姐妹</p>
+        <p class="latest-title">阿爸父的宣教心</p>        <p class="btns"><a class="btn" href="https://www.youtube.com/watch?v=6am2G3cRMbU" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>在 YouTube 看</a> <a class="btn line" href="sermons.html">所有講道</a></p>
       </div>
     </div>
   </section>
