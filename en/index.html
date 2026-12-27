@@ -22,7 +22,7 @@
 (function () {
   var d = document.documentElement, h = location.hash;
   var m = h === '#opener-story' ? 'story' : h === '#opener-xmas' ? 'xmas' : (Date.now() < Date.UTC(2026, 11, 25, 17) ? 'xmas' : 'story');
-  var key = m === 'xmas' ? 'xmas-2026' : 'story-2026-11-15', seen = false;
+  var key = m === 'xmas' ? 'xmas-2026' : 'story-2026-12-27', seen = false;
   try { seen = localStorage.getItem('fs-opener-seen') === key; } catch (e) {}
   d.classList.add('js'); d.dataset.op = m; d.dataset.opKey = key;
   try { if (localStorage.getItem('fs-bands') === 'light') d.classList.add('bands-light'); } catch (e) {}
@@ -129,26 +129,26 @@
   </div>
   <div class="op op-story" id="op-story" hidden>
     <section class="s-q">
-      <p class="s-sample">Sample: each week this will show last Sunday&#39;s sermon</p>
-      <h2 class="s-float" data-float><span class="ph">Who do you think is truly blessed?</span></h2>
+      <p class="s-sample">Latest sermon</p>
+      <h2 class="s-float" data-float><span class="ph">Whose job do you think mission is?</span></h2>
       <span class="s-cue" aria-hidden="true">↓</span>
     </section>
     <section class="s-beat">
       <figure class="s-photo"><img src="../assets/img/web/welcome-hug-1400.webp" srcset="../assets/img/web/welcome-hug-700.webp 700w, ../assets/img/web/welcome-hug-1400.webp 1400w" sizes="(min-width: 900px) 45vw, 90vw" alt="" width="1400" height="1050" decoding="async" loading="lazy"></figure>
-      <p class="s-text">Some people say it&#39;s having money, good health and a family that&#39;s safe and sound.</p>
+      <p class="s-text">Some people say it&#39;s for missionaries, and has nothing to do with them.</p>
     </section>
     <section class="s-beat flip">
       <figure class="s-photo"><img src="../assets/img/web/sunday-worship-1400.webp" srcset="../assets/img/web/sunday-worship-700.webp 700w, ../assets/img/web/sunday-worship-1400.webp 1400w" sizes="(min-width: 900px) 45vw, 90vw" alt="" width="1400" height="1050" decoding="async" loading="lazy"></figure>
-      <p class="s-text">On Sunday 15 November, Pastor 唐蘋萱 preached on this: blessed are those whose God is the LORD.</p>
+      <p class="s-text">On Sunday 27 December, 周佩慧 preached on this: Abba Father&#39;s heart for mission.</p>
     </section>
     <section class="s-beat">
       <figure class="s-photo"><img src="../assets/img/web/hands-raised-1400.webp" srcset="../assets/img/web/hands-raised-700.webp 700w, ../assets/img/web/hands-raised-1400.webp 1400w" sizes="(min-width: 900px) 45vw, 90vw" alt="" width="1400" height="1050" decoding="async" loading="lazy"></figure>
-      <p class="s-text">Blessed is the nation whose God is Yahweh, the people whom he has chosen for his own inheritance.<cite>Psalm 33:12</cite></p>
+      <p class="s-text">Go and make disciples of all nations.<cite>Matthew 28:19</cite></p>
     </section>
     <section class="s-end">
-      <figure class="s-thumb"><img src="../assets/img/web/s4-1115-960.webp" srcset="../assets/img/web/s4-1115-480.webp 480w, ../assets/img/web/s4-1115-960.webp 960w" sizes="(min-width: 900px) 33vw, 100vw" alt="Blessed are those whose God is the LORD!" width="960" height="540" loading="lazy" decoding="async"></figure>
-      <p class="s-meta">15 Nov 2026 · Pastor 唐蘋萱</p>
-      <h3 class="s-title">Blessed are those whose God is the LORD!</h3><p class="orig" lang="zh-Hant">以耶和華為神的人有福了！</p><a class="btn" href="https://www.youtube.com/watch?v=f_Ep6MrTouU"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Watch the full sermon on YouTube</a>      <p class="s-more">Scroll down to see more of Firestarter ↓</p>
+      <figure class="s-thumb"><img src="https://i.ytimg.com/vi/6am2G3cRMbU/maxresdefault.jpg" srcset="https://i.ytimg.com/vi/6am2G3cRMbU/mqdefault.jpg 320w, https://i.ytimg.com/vi/6am2G3cRMbU/maxresdefault.jpg 1280w" sizes="(min-width: 900px) 33vw, 100vw" alt="Abba Father&#39;s heart for mission" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='https://i.ytimg.com/vi/6am2G3cRMbU/hqdefault.jpg'"></figure>
+      <p class="s-meta">27 Dec 2026 · Sister 周佩慧</p>
+      <h3 class="s-title">Abba Father&#39;s heart for mission</h3><p class="orig" lang="zh-Hant">阿爸父的宣教心</p><a class="btn" href="https://www.youtube.com/watch?v=6am2G3cRMbU"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Watch the full sermon on YouTube</a>      <p class="s-more">Scroll down to see more of Firestarter ↓</p>
     </section>
   </div>
   <svg class="op-edge" viewBox="0 0 1440 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V13.5L1416 16.5L1390 10.3L1358 26.4L1317 23.5L1290 19.2L1261 12.3L1236 13.1L1192 24.7L1151 24.2L1124 14.9L1087 22.9L1045 25.7L1021 20.5L982 18.6L956 18.0L932 26.8L889 19.4L860 26.3L824 25.8L782 18.7L750 20.4L718 12.1L688 24.4L665 9.9L628 14.3L593 18.0L563 27.9L537 16.8L510 21.0L481 15.8L441 15.1L406 26.2L381 10.2L354 23.5L317 13.5L287 12.4L254 9.8L215 26.0L170 23.0L125 9.3L96 27.4L56 16.8L11 20.8L0 14.6Z" fill="currentColor"/></svg>
@@ -234,11 +234,11 @@
   </section>
   <section class="band soft" id="latest">
     <div class="wrap latest">
-      <a class="latest-img" href="https://www.youtube.com/watch?v=0ZMJKuhb5fw" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/0ZMJKuhb5fw/maxresdefault.jpg" srcset="https://i.ytimg.com/vi/0ZMJKuhb5fw/mqdefault.jpg 320w, https://i.ytimg.com/vi/0ZMJKuhb5fw/maxresdefault.jpg 1280w" sizes="(min-width: 900px) 33vw, 100vw" alt="Bringing good news: where it comes from and where it goes" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='https://i.ytimg.com/vi/0ZMJKuhb5fw/hqdefault.jpg'"></a>
+      <a class="latest-img" href="https://www.youtube.com/watch?v=6am2G3cRMbU" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/6am2G3cRMbU/maxresdefault.jpg" srcset="https://i.ytimg.com/vi/6am2G3cRMbU/mqdefault.jpg 320w, https://i.ytimg.com/vi/6am2G3cRMbU/maxresdefault.jpg 1280w" sizes="(min-width: 900px) 33vw, 100vw" alt="Abba Father&#39;s heart for mission" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='https://i.ytimg.com/vi/6am2G3cRMbU/hqdefault.jpg'"></a>
       <div>
         <h2>Latest sermon</h2>
-        <p class="meta">13 Dec 2026 · Sister 周佩慧</p>
-        <p class="latest-title">Bringing good news: where it comes from and where it goes</p><p class="orig" lang="zh-Hant">傳福音報喜信的來與去</p>        <p class="btns"><a class="btn" href="https://www.youtube.com/watch?v=0ZMJKuhb5fw" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Watch on YouTube</a> <a class="btn line" href="sermons.html">All sermons</a></p>
+        <p class="meta">27 Dec 2026 · Sister 周佩慧</p>
+        <p class="latest-title">Abba Father&#39;s heart for mission</p><p class="orig" lang="zh-Hant">阿爸父的宣教心</p>        <p class="btns"><a class="btn" href="https://www.youtube.com/watch?v=6am2G3cRMbU" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Watch on YouTube</a> <a class="btn line" href="sermons.html">All sermons</a></p>
       </div>
     </div>
   </section>
